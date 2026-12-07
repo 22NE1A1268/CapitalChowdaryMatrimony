@@ -1,0 +1,387 @@
+<main class="contact-page">
+
+    <!-- HERO BANNER -->
+    <section class="contact-hero">
+        <div class="contact-hero-overlay"></div>
+
+        <div class="container contact-hero-content">
+            <span class="hero-eyebrow">
+                <i class="bi bi-heart-fill"></i>
+                CAPITAL CHOWDARY MATRIMONY
+            </span>
+
+            <h1>Contact <span>Us</span></h1>
+
+            <p>
+                We are here to help you begin your beautiful journey
+                towards a meaningful relationship.
+            </p>
+
+            <div class="breadcrumb-area">
+                <a routerLink="/home">
+                    <i class="bi bi-house-fill"></i> Home
+                </a>
+                <i class="bi bi-chevron-right"></i>
+                <span>Contact Us</span>
+            </div>
+        </div>
+
+        <div class="hero-bottom">
+            TRUST <span>•</span> TRADITION <span>•</span> TOGETHERNESS
+        </div>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="contact-intro section-space">
+        <div class="container text-center">
+
+            <span class="section-eyebrow">
+                WE WOULD LOVE TO HEAR FROM YOU
+            </span>
+
+            <h2>
+                Let's Start a
+                <span>Conversation.</span>
+            </h2>
+
+            <p>
+                Whether you have a question about registration,
+                matchmaking or our services, our team is ready
+                to assist you.
+            </p>
+
+            <div class="intro-decoration">
+                <span></span>
+                <i class="bi bi-heart-fill"></i>
+                <span></span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CONTACT OPTIONS -->
+    <section class="contact-options section-space">
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- PHONE -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="contact-card">
+
+                        <div class="contact-icon">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+
+                        <span class="contact-label">CALL US DIRECTLY</span>
+
+                        <h3>Phone Number</h3>
+
+                        <p>
+                            Speak with our team for enquiries and assistance.
+                        </p>
+
+                        <a [href]="'tel:' + phoneNumber" class="contact-detail">
+                            {{ phoneNumber }}
+                        </a>
+
+                        <a [href]="'tel:' + phoneNumber" class="contact-action">
+                            <i class="bi bi-telephone"></i>
+                            Call Now
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </article>
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="contact-card">
+
+                        <div class="contact-icon">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+
+                        <span class="contact-label">SEND US AN EMAIL</span>
+
+                        <h3>Email Address</h3>
+
+                        <p>
+                            Send your questions or enquiries to our email.
+                        </p>
+
+                        <a [href]="'mailto:' + emailAddress" class="contact-detail email-detail">
+                            {{ emailAddress }}
+                        </a>
+
+                        <a [href]="'mailto:' + emailAddress" class="contact-action">
+                            <i class="bi bi-envelope"></i>
+                            Send Email
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </article>
+                </div>
+
+
+                <!-- WHATSAPP -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="contact-card whatsapp-card">
+
+                        <div class="contact-icon whatsapp-icon">
+                            <i class="bi bi-whatsapp"></i>
+                        </div>
+
+                        <span class="contact-label">CHAT WITH OUR TEAM</span>
+
+                        <h3>WhatsApp Chat</h3>
+
+                        <p>
+                            Have a quick conversation with us.
+                            We are happy to assist you.
+                        </p>
+
+                        <span class="contact-detail">
+                            Chat with Capital Chowdary
+                        </span>
+
+                        <a [href]="whatsappLink" target="_blank" rel="noopener noreferrer"
+                            class="contact-action whatsapp-action">
+                            <i class="bi bi-whatsapp"></i>
+                            Chat on WhatsApp
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </article>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SOCIAL MEDIA SECTION -->
+    <section class="social-section section-space">
+        <div class="container">
+
+            <div class="social-heading text-center">
+                <span class="section-eyebrow">STAY CONNECTED WITH US</span>
+
+                <h2>
+                    Follow Our
+                    <span>Social Journey.</span>
+                </h2>
+
+                <p>
+                    Connect with Capital Chowdary Matrimony on social media
+                    and stay close to our updates, celebrations and community.
+                </p>
+            </div>
+
+            <div class="row justify-content-center g-4 social-cards">
+
+                <!-- INSTAGRAM -->
+                <div class="col-md-6 col-lg-5">
+                    <a [href]="instagramUrl" target="_blank" rel="noopener noreferrer"
+                        class="social-card instagram-card">
+
+                        <div class="social-icon instagram-icon">
+                            <i class="bi bi-instagram"></i>
+                        </div>
+
+                        <div class="social-info">
+                            <span>FOLLOW US ON</span>
+                            <h3>Instagram</h3>
+                            <p>@chowdarymatrimonials</p>
+                        </div>
+
+                        <div class="social-arrow">
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+
+                    </a>
+                </div>
+
+                <!-- FACEBOOK -->
+                <div class="col-md-6 col-lg-5">
+                    <a [href]="facebookUrl" target="_blank" rel="noopener noreferrer" class="social-card facebook-card">
+
+                        <div class="social-icon facebook-icon">
+                            <i class="bi bi-facebook"></i>
+                        </div>
+
+                        <div class="social-info">
+                            <span>CONNECT WITH US ON</span>
+                            <h3>Facebook</h3>
+                            <p>Capital Chowdary Matrimony</p>
+                        </div>
+
+                        <div class="social-arrow">
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- WHATSAPP FEATURE -->
+    <section class="whatsapp-section section-space">
+        <div class="container">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-7">
+
+                    <span class="section-eyebrow">
+                        QUICK AND EASY COMMUNICATION
+                    </span>
+
+                    <h2>
+                        Your Questions,
+                        <span>Our Support.</span>
+                    </h2>
+
+                    <p class="whatsapp-description">
+                        Looking for help with matrimonial registration?
+                        Want to understand our matchmaking services?
+                        Simply message us on WhatsApp and our team
+                        can assist you.
+                    </p>
+
+                    <a [href]="whatsappLink" target="_blank" rel="noopener noreferrer" class="whatsapp-main-button">
+
+                        <i class="bi bi-whatsapp"></i>
+                        Start WhatsApp Conversation
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="col-lg-5">
+
+                    <div class="whatsapp-visual">
+
+                        <div class="chat-decoration chat-decoration-one">
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+
+                        <div class="chat-card">
+
+                            <div class="chat-header">
+
+                                <div class="chat-logo">
+                                    <i class="bi bi-heart-fill"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Capital Chowdary</h4>
+                                    <span>Matrimony Support</span>
+                                </div>
+
+                                <i class="bi bi-whatsapp whatsapp-header-icon"></i>
+
+                            </div>
+
+                            <div class="chat-body">
+
+                                <div class="chat-message">
+                                    Hello! Welcome to Capital Chowdary Matrimony.
+                                    How can we help you?
+                                    <span>Welcome</span>
+                                </div>
+
+                                <div class="chat-message user-message">
+                                    I would like to know about your services.
+                                    <span>Enquiry</span>
+                                </div>
+
+                                <div class="chat-message">
+                                    Certainly! We would be happy to assist you.
+                                    <span>Support</span>
+                                </div>
+
+                            </div>
+
+                            <div class="chat-footer">
+                                <i class="bi bi-chat-dots-fill"></i>
+                                Your conversation starts here
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="contact-final">
+        <div class="contact-final-pattern"></div>
+
+        <div class="container text-center contact-final-content">
+
+            <span class="section-eyebrow">
+                WE ARE JUST A MESSAGE AWAY
+            </span>
+
+            <h2>
+                Let's Find the
+                <span>Right Connection Together.</span>
+            </h2>
+
+            <p>
+                Every beautiful relationship starts with a conversation.
+                Get in touch with Capital Chowdary Matrimony today.
+            </p>
+
+            <div class="final-actions">
+
+                <a [href]="whatsappLink" target="_blank" rel="noopener noreferrer" class="final-whatsapp">
+                    <i class="bi bi-whatsapp"></i>
+                    WhatsApp Us
+                </a>
+
+                <a [href]="'tel:' + phoneNumber" class="final-call">
+                    <i class="bi bi-telephone-fill"></i>
+                    Call Our Team
+                </a>
+
+            </div>
+
+            <div class="final-social-links">
+                <span>FOLLOW US</span>
+
+                <a [href]="instagramUrl" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+
+                <a [href]="facebookUrl" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <i class="bi bi-facebook"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FLOATING WHATSAPP -->
+    <a [href]="whatsappLink" target="_blank" rel="noopener noreferrer" class="floating-whatsapp"
+        aria-label="Chat with us on WhatsApp" title="Chat with us on WhatsApp">
+
+        <i class="bi bi-whatsapp"></i>
+        <span>Chat with us</span>
+
+    </a>
+
+</main>

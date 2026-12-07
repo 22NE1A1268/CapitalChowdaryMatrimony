@@ -1,0 +1,425 @@
+$maroon: #511D2E;
+$rose: #A33B50;
+$gold: #E6C18A;
+$ivory: #FAF7F4;
+$text: #44343A;
+
+.projects-page {
+    color: $text;
+    overflow: hidden;
+}
+
+.projects-hero {
+    min-height: 540px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(40, 10, 22, .88), rgba(40, 10, 22, .25)),
+        url('/assets/images/projects/projects-hero.jpg') center/cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(35, 8, 18, .3), transparent);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    color: white;
+}
+
+.hero-eyebrow,
+.section-subtitle {
+    color: $rose;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero-eyebrow {
+    color: $gold;
+}
+
+.projects-hero h1 {
+    max-width: 700px;
+    margin: 24px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.12;
+}
+
+.projects-hero h1 span,
+.section-heading h2 span,
+.matchmaking-content h2 span {
+    color: $gold;
+}
+
+.hero-content>p {
+    max-width: 540px;
+    color: #f1e8e9;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.hero-btn,
+.matchmaking-btn {
+    margin-top: 22px;
+    padding: 14px 26px;
+    background: $gold;
+    color: $maroon;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.hero-btn:hover,
+.matchmaking-btn:hover {
+    background: white;
+    color: $maroon;
+}
+
+.profiles-section,
+.success-section {
+    padding: 95px 0;
+    background: white;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    margin: 12px 0;
+    color: $maroon;
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 46px);
+}
+
+.section-heading h2 span {
+    color: $rose;
+}
+
+.section-heading p {
+    color: #82747a;
+}
+
+.profile-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 14px;
+    margin-bottom: 35px;
+    padding: 18px;
+    background: $ivory;
+    border: 1px solid #eee3e5;
+    border-radius: 8px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    background: white;
+    border: 1px solid #e8dfe1;
+    border-radius: 5px;
+}
+
+.search-box i {
+    color: $rose;
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
+    border: 0;
+    outline: 0;
+}
+
+.profile-filters .form-select {
+    min-height: 46px;
+    border-color: #e8dfe1;
+    box-shadow: none;
+}
+
+.clear-btn {
+    padding: 10px 16px;
+    border: 1px solid $rose;
+    background: transparent;
+    color: $rose;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.clear-btn:hover {
+    background: $rose;
+    color: white;
+}
+
+.profile-card {
+    height: 100%;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #eee6e7;
+    border-radius: 9px;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(81, 29, 46, .12);
+}
+
+.profile-image {
+    height: 290px;
+    position: relative;
+    overflow: hidden;
+    background: $ivory;
+}
+
+.profile-image img,
+.story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.profile-card:hover .profile-image img,
+.story-card:hover .story-image img {
+    transform: scale(1.06);
+}
+
+.verified-badge,
+.profile-gender {
+    position: absolute;
+    top: 14px;
+    padding: 7px 11px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.verified-badge {
+    left: 12px;
+    background: white;
+    color: #28784b;
+}
+
+.profile-gender {
+    right: 12px;
+    background: $maroon;
+    color: white;
+}
+
+.profile-details {
+    padding: 22px;
+}
+
+.profile-details h3,
+.story-content h3 {
+    margin-bottom: 6px;
+    color: $maroon;
+    font-family: Georgia, serif;
+    font-size: 22px;
+}
+
+.profile-profession {
+    color: $rose;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profile-info {
+    display: grid;
+    gap: 11px;
+    margin: 20px 0;
+    color: #75676d;
+    font-size: 13px;
+}
+
+.profile-info span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-info i {
+    color: $rose;
+}
+
+.profile-btn {
+    width: 100%;
+    padding: 11px;
+    background: $maroon;
+    color: white;
+    border: 0;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background .2s ease;
+}
+
+.profile-btn:hover {
+    background: $rose;
+}
+
+.empty-state {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.empty-state>i {
+    color: $rose;
+    font-size: 35px;
+}
+
+.empty-state h3 {
+    margin-top: 15px;
+    color: $maroon;
+}
+
+.success-section {
+    background: $ivory;
+}
+
+.story-card {
+    display: grid;
+    grid-template-columns: 44% 56%;
+    min-height: 270px;
+    overflow: hidden;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(81, 29, 46, .06);
+}
+
+.story-image {
+    min-height: 270px;
+    overflow: hidden;
+}
+
+.story-content {
+    align-self: center;
+    padding: 28px;
+}
+
+.story-label {
+    color: $rose;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.story-content h3 {
+    margin-top: 14px;
+}
+
+.story-location {
+    color: #89777e;
+    font-size: 13px;
+}
+
+.story-content>p:last-child {
+    color: #75676d;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.matchmaking-section {
+    padding: 95px 0;
+    background: $maroon;
+    color: white;
+    text-align: center;
+}
+
+.matchmaking-content {
+    max-width: 760px;
+    margin: auto;
+}
+
+.matchmaking-content h2 {
+    margin: 18px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 48px);
+}
+
+.matchmaking-content h2 span {
+    display: block;
+}
+
+.matchmaking-content p {
+    color: #e9dce0;
+    line-height: 1.9;
+}
+
+.projects-cta {
+    padding: 75px 20px;
+    background: $ivory;
+    text-align: center;
+}
+
+.projects-cta h2 {
+    color: $maroon;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 43px);
+}
+
+.projects-cta p {
+    margin: 15px 0 25px;
+    color: #82747a;
+}
+
+.cta-btn {
+    padding: 14px 28px;
+    background: $maroon;
+    color: white;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.cta-btn:hover {
+    background: $rose;
+    color: white;
+}
+
+@media (max-width: 991px) {
+    .profile-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-box {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 575px) {
+    .projects-hero {
+        min-height: 480px;
+    }
+
+    .profile-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        grid-column: auto;
+    }
+
+    .story-card {
+        grid-template-columns: 1fr;
+    }
+
+    .story-image {
+        height: 250px;
+    }
+
+    .profiles-section,
+    .success-section,
+    .matchmaking-section {
+        padding: 65px 0;
+    }
+}

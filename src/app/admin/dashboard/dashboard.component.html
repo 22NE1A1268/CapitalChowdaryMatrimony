@@ -1,0 +1,586 @@
+
+<div class="dashboard-wrapper">
+
+  <!-- HEADER -->
+  <nav class="navbar dashboard-navbar">
+    <div class="container-fluid px-4 px-lg-5">
+
+      <a class="navbar-brand d-flex align-items-center gap-3" href="#">
+        <div class="brand-icon">
+          <i class="bi bi-gem"></i>
+        </div>
+
+        <div class="brand-text">
+          <h4>Capital Chowdary</h4>
+          <span>MATRIMONY ADMIN PANEL</span>
+        </div>
+      </a>
+
+      <div class="d-flex align-items-center gap-3">
+        <div class="admin-info d-none d-sm-block">
+          <span>Administrator</span>
+          <small>Management Portal</small>
+        </div>
+
+        <div class="admin-avatar">
+          <i class="bi bi-person-fill"></i>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container-fluid dashboard-content">
+
+    <!-- PAGE HEADING -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+      <div>
+        <span class="section-label">ADMINISTRATION</span>
+        <h1 class="page-title">Registration Dashboard</h1>
+        <p class="page-description">
+          Manage and review matrimonial registrations.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="btn refresh-btn"
+        (click)="loadRegistrations()">
+
+        <i class="bi bi-arrow-clockwise me-2"></i>
+        Refresh Data
+
+      </button>
+
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-3 mb-4">
+
+      <div class="col-md-6 col-xl-4">
+        <div class="summary-card">
+
+          <div class="summary-icon">
+            <i class="bi bi-people-fill"></i>
+          </div>
+
+          <div>
+            <p>Total Registrations</p>
+            <h2>{{ totalRegistrations }}</h2>
+            <small>All submitted profiles</small>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-md-6 col-xl-4">
+        <div class="summary-card">
+
+          <div class="summary-icon">
+            <i class="bi bi-search"></i>
+          </div>
+
+          <div>
+            <p>Matching Profiles</p>
+            <h2>{{ filteredRegistrations.length }}</h2>
+            <small>Based on your search</small>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- REGISTRATION SECTION -->
+    <section class="registration-panel">
+
+      <!-- PANEL HEADER -->
+      <div class="panel-header">
+
+        <div>
+          <h3>Registered Profiles</h3>
+          <p>View and manage submitted user information.</p>
+        </div>
+
+        <span class="profile-count">
+          <i class="bi bi-person-check me-1"></i>
+          {{ filteredRegistrations.length }} Profiles
+        </span>
+
+      </div>
+
+      <!-- SEARCH TOOLBAR -->
+      <div class="toolbar">
+
+        <div class="search-box">
+
+          <i class="bi bi-search"></i>
+
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search name, phone, email, caste..."
+            [(ngModel)]="searchText"
+            (ngModelChange)="applySearch()">
+
+          <button
+            *ngIf="searchText"
+            type="button"
+            class="clear-search"
+            (click)="searchText = ''; applySearch()">
+
+            <i class="bi bi-x-circle"></i>
+
+          </button>
+
+        </div>
+
+        <span class="results-text">
+          Showing {{ filteredRegistrations.length }} results
+        </span>
+
+      </div>
+
+      <!-- LOADING -->
+      <div class="loading-state" *ngIf="loading">
+
+        <div class="spinner-border"></div>
+
+        <p>Loading registrations...</p>
+
+      </div>
+
+      <!-- ERROR -->
+      <div class="error-state" *ngIf="!loading && errorMessage">
+
+        <i class="bi bi-exclamation-circle"></i>
+
+        <h5>Something went wrong</h5>
+
+        <p>{{ errorMessage }}</p>
+
+        <button
+          class="btn refresh-btn"
+          (click)="loadRegistrations()">
+          Try Again
+        </button>
+
+      </div>
+
+      <!-- TABLE -->
+      <div
+        class="table-responsive"
+        *ngIf="!loading && !errorMessage">
+
+        <table class="table registration-table align-middle mb-0">
+
+          <thead>
+            <tr>
+              <th>SL.NO</th>
+              <th>PROFILE</th>
+              <th>CONTACT DETAILS</th>
+              <th>GENDER</th>
+              <th>CASTE / GOTHRA</th>
+              <th>EDUCATION</th>
+              <th>OCCUPATION</th>
+              <th class="text-center">ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let user of paginatedRegistrations; let i = index">
+
+              <!-- SERIAL NUMBER -->
+              <td class="serial-number">
+                {{ (currentPage - 1) * itemsPerPage + i + 1 }}
+              </td>
+
+              <!-- PROFILE -->
+              <td>
+                <div class="profile-cell">
+
+                  <div class="profile-avatar">
+                    {{ getInitial(user) }}
+                  </div>
+
+                  <div class="profile-info">
+                    <h6>{{ getName(user) }}</h6>
+                    <small>ID: {{ user.id }}</small>
+                  </div>
+
+                </div>
+              </td>
+
+              <!-- CONTACT -->
+              <td>
+                <div class="contact-info">
+
+                  <span>
+                    <i class="bi bi-envelope"></i>
+                    {{ user.email || 'Not provided' }}
+                  </span>
+
+                  <span>
+                    <i class="bi bi-telephone"></i>
+                    {{ getPhone(user) }}
+                  </span>
+
+                  <a
+                    *ngIf="user.phone"
+                    [href]="getCallLink(user)"
+                    class="call-link">
+
+                    <i class="bi bi-telephone-fill"></i>
+                    Call User
+
+                  </a>
+
+                </div>
+              </td>
+
+              <!-- GENDER -->
+              <td>
+                <span class="gender-badge">
+                  {{ user.gender || 'Not provided' }}
+                </span>
+              </td>
+
+              <!-- CASTE -->
+              <td>
+                <div class="table-detail">
+                  <strong>{{ user.caste || 'Not provided' }}</strong>
+                  <small>{{ user.gothram || 'Not provided' }}</small>
+                </div>
+              </td>
+
+              <!-- EDUCATION -->
+              <td>
+                <span class="table-value">
+                  {{ user.qualification || 'Not provided' }}
+                </span>
+              </td>
+
+              <!-- OCCUPATION -->
+              <td>
+                <div class="table-detail">
+                  <strong>{{ user.occupationType || 'Not provided' }}</strong>
+                  <small>{{ user.designation || '' }}</small>
+                </div>
+              </td>
+
+              <!-- ACTION -->
+              <td class="text-center">
+
+                <button
+                  type="button"
+                  class="view-btn"
+                  (click)="viewRegistration(user)">
+
+                  <i class="bi bi-eye me-1"></i>
+                  View Details
+
+                </button>
+
+              </td>
+
+            </tr>
+
+            <!-- EMPTY STATE -->
+            <tr *ngIf="filteredRegistrations.length === 0">
+
+              <td colspan="8">
+
+                <div class="empty-state">
+
+                  <div class="empty-icon">
+                    <i class="bi bi-person-x"></i>
+                  </div>
+
+                  <h5>No Registrations Found</h5>
+
+                  <p>Try searching with another name or phone number.</p>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- PAGINATION -->
+      <div
+        class="pagination-wrapper"
+        *ngIf="!loading && !errorMessage && filteredRegistrations.length > 0">
+
+        <div class="pagination-info">
+          Showing
+          <strong>{{ startRecord }}–{{ endRecord }}</strong>
+          of
+          <strong>{{ filteredRegistrations.length }}</strong>
+          profiles
+        </div>
+
+        <nav aria-label="Registration pagination">
+
+          <ul class="pagination mb-0">
+
+            <li class="page-item" [class.disabled]="currentPage === 1">
+
+              <button
+                class="page-link"
+                [disabled]="currentPage === 1"
+                (click)="changePage(currentPage - 1)">
+
+                <i class="bi bi-chevron-left"></i>
+
+              </button>
+
+            </li>
+
+            <li
+              class="page-item"
+              *ngFor="let page of pages"
+              [class.active]="currentPage === page">
+
+              <button
+                class="page-link"
+                (click)="changePage(page)">
+
+                {{ page }}
+
+              </button>
+
+            </li>
+
+            <li
+              class="page-item"
+              [class.disabled]="currentPage === totalPages">
+
+              <button
+                class="page-link"
+                [disabled]="currentPage === totalPages"
+                (click)="changePage(currentPage + 1)">
+
+                <i class="bi bi-chevron-right"></i>
+
+              </button>
+
+            </li>
+
+          </ul>
+
+        </nav>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+      <p>
+        © {{ currentYear }} Capital Chowdary Matrimony.
+        All rights reserved.
+      </p>
+    </footer>
+
+  </main>
+
+</div>
+
+
+<!-- ===================================== -->
+<!-- USER DETAILS MODAL -->
+<!-- ===================================== -->
+
+<div
+  class="modal-backdrop-custom"
+  *ngIf="selectedRegistration as user"
+  (click)="closeDetails()">
+
+  <div
+    class="details-modal"
+    (click)="$event.stopPropagation()">
+
+    <!-- MODAL HEADER -->
+    <div class="details-header">
+
+      <div class="modal-profile">
+
+        <div class="profile-avatar modal-avatar">
+          {{ getInitial(user) }}
+        </div>
+
+        <div>
+          <span class="modal-subtitle">PROFILE INFORMATION</span>
+
+          <h3>{{ getName(user) }}</h3>
+
+          <small>Registration ID: {{ user.id }}</small>
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="close-modal"
+        (click)="closeDetails()"
+        aria-label="Close">
+
+        <i class="bi bi-x-lg"></i>
+
+      </button>
+
+    </div>
+
+    <!-- MODAL BODY -->
+    <div class="details-body">
+
+      <!-- PERSONAL INFORMATION -->
+      <section class="detail-section">
+
+        <h5 class="detail-section-title">
+          <i class="bi bi-person-circle"></i>
+          Personal Information
+        </h5>
+
+        <div class="row g-3">
+
+          <div
+            class="col-md-6"
+            *ngFor="let field of personalDetails">
+
+            <div class="detail-item">
+
+              <span>{{ field.label }}</span>
+
+              <strong>{{ formatValue(field.value) }}</strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="detail-section">
+
+        <h5 class="detail-section-title">
+          <i class="bi bi-mortarboard"></i>
+          Education Information
+        </h5>
+
+        <div class="row g-3">
+
+          <div
+            class="col-md-6"
+            *ngFor="let field of educationDetails">
+
+            <div class="detail-item">
+
+              <span>{{ field.label }}</span>
+
+              <strong>{{ formatValue(field.value) }}</strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- PROFESSIONAL -->
+      <section class="detail-section">
+
+        <h5 class="detail-section-title">
+          <i class="bi bi-briefcase"></i>
+          Professional Information
+        </h5>
+
+        <div class="row g-3">
+
+          <div
+            class="col-md-6"
+            *ngFor="let field of professionalDetails">
+
+            <div class="detail-item">
+
+              <span>{{ field.label }}</span>
+
+              <strong>{{ formatValue(field.value) }}</strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- FAMILY -->
+      <section class="detail-section">
+
+        <h5 class="detail-section-title">
+          <i class="bi bi-house-heart"></i>
+          Family Information
+        </h5>
+
+        <div class="row g-3">
+
+          <div
+            class="col-md-6"
+            *ngFor="let field of familyDetailsList">
+
+            <div class="detail-item">
+
+              <span>{{ field.label }}</span>
+
+              <strong>{{ formatValue(field.value) }}</strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- MODAL FOOTER -->
+    <div class="details-footer">
+
+      <a
+        *ngIf="user.phone"
+        [href]="getCallLink(user)"
+        class="modal-call-btn">
+
+        <i class="bi bi-telephone-fill me-2"></i>
+        Call User
+
+      </a>
+
+      <button
+        type="button"
+        class="modal-close-btn"
+        (click)="closeDetails()">
+
+        Close
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

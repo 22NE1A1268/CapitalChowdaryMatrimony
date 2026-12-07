@@ -1,0 +1,257 @@
+<div class="admin-login-page">
+
+    <!-- Decorative Background -->
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="background-grid"></div>
+
+    <div class="login-layout">
+
+        <!-- LEFT: BRAND EXPERIENCE -->
+        <section class="brand-panel">
+
+            <div class="brand-top">
+                <div class="brand-logo">
+                    <span class="logo-symbol">
+                        <i class="bi bi-gem"></i>
+                    </span>
+
+                    <div class="brand-name">
+                        <h2>CAPITAL <span>CHOWDARY</span></h2>
+                        <p>PREMIUM MATRIMONY</p>
+                    </div>
+                </div>
+
+                <div class="secure-indicator">
+                    <span class="status-dot"></span>
+                    PRIVATE ACCESS
+                </div>
+            </div>
+
+            <div class="brand-main">
+
+                <span class="welcome-label">
+                    <span></span>
+                    THE ADMINISTRATION PORTAL
+                </span>
+
+                <h1>
+                    Every Great
+                    <span>Connection</span>
+                    Begins With
+                    <em>Trust.</em>
+                </h1>
+
+                <p class="brand-description">
+                    Manage meaningful connections, oversee member experiences
+                    and maintain the standards of a trusted matrimonial community.
+                </p>
+
+                <div class="brand-divider"></div>
+
+                <div class="brand-features">
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+                        <div>
+                            <h4>Secure Administration</h4>
+                            <p>Protected access to your management portal.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <div>
+                            <h4>Meaningful Connections</h4>
+                            <p>Bring families closer through trusted matchmaking.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="brand-footer">
+                <span>© 2026 Capital Chowdary Matrimony</span>
+                <span>LOVE · TRUST · TOGETHERNESS</span>
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT: LOGIN FORM -->
+        <section class="login-panel">
+
+            <div class="login-card">
+
+                <div class="login-card-heading">
+
+                    <div class="login-emblem">
+                        <i class="bi bi-person-lock"></i>
+                    </div>
+
+                    <span class="login-eyebrow">WELCOME BACK</span>
+
+                    <h2>Admin <span>Login</span></h2>
+
+                    <p>
+                        Please enter your administrator credentials
+                        to access your dashboard.
+                    </p>
+
+                </div>
+
+
+                <form [formGroup]="adminLoginForm" (ngSubmit)="onClickSubmit()" novalidate>
+
+                    <!-- USERNAME -->
+                    <div class="form-field">
+
+                        <label for="adminUserName">
+                            Administrator ID
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-person input-icon"></i>
+
+                            <input type="text" id="adminUserName" name="adminUserName" formControlName="adminUserName"
+                                placeholder="Enter your admin username" autocomplete="username">
+
+                            <i class="bi bi-check-circle-fill input-success" *ngIf="
+                  adminLoginForm.get('adminUserName')?.valid &&
+                  adminLoginForm.get('adminUserName')?.touched">
+                            </i>
+
+                        </div>
+
+                        <div class="field-error" *ngIf="
+                adminLoginForm.get('adminUserName')?.invalid &&
+                adminLoginForm.get('adminUserName')?.touched">
+
+                            <i class="bi bi-exclamation-circle"></i>
+                            <span>Admin username is required.</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <div class="form-field">
+
+                        <div class="label-row">
+                            <label for="adminPassword">
+                                Password
+                            </label>
+
+                            <span class="required-label">
+                                REQUIRED
+                            </span>
+                        </div>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-key input-icon"></i>
+
+                            <input [type]="showPassword ? 'text' : 'password'" id="adminPassword" name="adminPassword"
+                                formControlName="adminPassword" placeholder="Enter your password"
+                                autocomplete="current-password">
+
+                            <button type="button" class="password-toggle" (click)="togglePasswordVisibility()"
+                                [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+
+                                <i class="bi" [ngClass]="{
+                    'bi-eye': !showPassword,
+                    'bi-eye-slash': showPassword
+                  }">
+                                </i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="field-error" *ngIf="
+                adminLoginForm.get('adminPassword')?.invalid &&
+                adminLoginForm.get('adminPassword')?.touched">
+
+                            <i class="bi bi-exclamation-circle"></i>
+                            <span>Admin password is required.</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOGIN OPTIONS -->
+                    <div class="login-options">
+
+                        <div class="security-note">
+                            <i class="bi bi-shield-check"></i>
+                            Encrypted access
+                        </div>
+
+                        <span class="login-protection">
+                            <i class="bi bi-lock-fill"></i>
+                            Secure session
+                        </span>
+
+                    </div>
+
+
+                    <!-- ERROR MESSAGE -->
+                    <div class="login-error" *ngIf="loginError">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        {{ loginError }}
+                    </div>
+
+
+                    <!-- SUBMIT -->
+                    <button type="submit" class="login-submit" [disabled]="adminLoginForm.invalid || isLoading">
+
+                        <span *ngIf="!isLoading">
+                            Access Dashboard
+                            <i class="bi bi-arrow-right"></i>
+                        </span>
+
+                        <span *ngIf="isLoading">
+                            <span class="spinner-border spinner-border-sm"></span>
+                            Authenticating...
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- CARD FOOTER -->
+                <div class="login-card-footer">
+
+                    <div class="footer-line"></div>
+
+                    <p>
+                        <i class="bi bi-shield-lock-fill"></i>
+                        This portal is restricted to unauthorized administrators.
+                    </p>
+
+                    <a routerLink="/" class="back-home">
+                        <i class="bi bi-arrow-left"></i>
+                        Back to Main Website
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="mobile-copyright">
+                © 2026 Capital Chowdary Matrimony
+            </div>
+
+        </section>
+
+    </div>
+
+</div>

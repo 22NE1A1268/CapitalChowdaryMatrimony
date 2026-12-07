@@ -1,0 +1,742 @@
+<main class="registration-page">
+
+    <!-- PAGE BANNER -->
+    <section class="registration-hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-eyebrow">
+                    <i class="bi bi-heart-fill"></i>
+                    CAPITAL CHOWDARY MATRIMONY
+                </span>
+
+                <h1>Begin Your <span>Beautiful Journey</span></h1>
+
+                <p>
+                    Share your details and let us help you take
+                    the first step towards a meaningful connection.
+                </p>
+
+                <div class="hero-breadcrumb">
+                    <a routerLink="/home"><i class="bi bi-house-fill"></i> Home</a>
+                    <i class="bi bi-chevron-right"></i>
+                    <span>Registration</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FORM INTRODUCTION -->
+    <section class="form-intro">
+        <div class="container text-center">
+            <span class="section-eyebrow">YOUR PROFILE MATTERS</span>
+            <h2>Create Your <span>Matrimony Profile</span></h2>
+            <p>
+                Please provide accurate details. Fields marked with
+                an asterisk (*) are required.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- REGISTRATION FORM -->
+    <section class="form-section">
+        <div class="container">
+
+            <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" novalidate>
+
+                <!-- PERSONAL INFORMATION -->
+                <div class="form-card">
+
+                    <div class="form-card-heading">
+                        <div class="heading-icon">
+                            <i class="bi bi-person-vcard-fill"></i>
+                        </div>
+
+                        <div>
+                            <h3>Personal Information</h3>
+                            <p>Tell us about the person seeking a life partner.</p>
+                        </div>
+
+                        <span class="section-number">01</span>
+                    </div>
+
+                    <div class="form-card-body" formGroupName="personal">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">First Name *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-person"></i>
+                                    <input type="text" class="form-control" formControlName="firstName"
+                                        placeholder="Enter first name" />
+                                </div>
+                                <small class="error-text"
+                                    *ngIf="personal.get('firstName')?.touched && personal.get('firstName')?.invalid">
+                                    Please enter a valid first name.
+                                </small>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Surname *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-person"></i>
+                                    <input type="text" class="form-control" formControlName="surname"
+                                        placeholder="Enter surname" />
+                                </div>
+                                <small class="error-text"
+                                    *ngIf="personal.get('surname')?.touched && personal.get('surname')?.invalid">
+                                    Surname is required.
+                                </small>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Date of Birth *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-calendar-event"></i>
+                                    <input type="date" class="form-control" formControlName="dateOfBirth" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Gender *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-gender-ambiguous"></i>
+                                    <select class="form-select" formControlName="gender">
+                                        <option value="">Select gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Height *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-rulers"></i>
+                                    <select class="form-select" formControlName="height">
+                                        <option value="">Select height</option>
+                                        <option value="4'6&quot;">4'6"</option>
+                                        <option value="4'7&quot;">4'7"</option>
+                                        <option value="4'8&quot;">4'8"</option>
+                                        <option value="4'9&quot;">4'9"</option>
+                                        <option value="4'10&quot;">4'10"</option>
+                                        <option value="4'11&quot;">4'11"</option>
+                                        <option value="5'0&quot;">5'0"</option>
+                                        <option value="5'1&quot;">5'1"</option>
+                                        <option value="5'2&quot;">5'2"</option>
+                                        <option value="5'3&quot;">5'3"</option>
+                                        <option value="5'4&quot;">5'4"</option>
+                                        <option value="5'5&quot;">5'5"</option>
+                                        <option value="5'6&quot;">5'6"</option>
+                                        <option value="5'7&quot;">5'7"</option>
+                                        <option value="5'8&quot;">5'8"</option>
+                                        <option value="5'9&quot;">5'9"</option>
+                                        <option value="5'10&quot;">5'10"</option>
+                                        <option value="5'11&quot;">5'11"</option>
+                                        <option value="6'0&quot;">6'0"</option>
+                                        <option value="6'1&quot;">6'1"</option>
+                                        <option value="6'2&quot;">6'2"</option>
+                                        <option value="6'3&quot;">6'3"</option>
+                                        <option value="6'4&quot;">6'4"</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Weight (kg) *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-speedometer2"></i>
+                                    <input type="number" class="form-control" formControlName="weight"
+                                        placeholder="Enter weight" min="20" max="250" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Caste *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-people"></i>
+                                    <input type="text" class="form-control" formControlName="caste"
+                                        placeholder="Enter caste" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Gothram *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-flower1"></i>
+                                    <input type="text" class="form-control" formControlName="gothram"
+                                        placeholder="Enter gothram" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Marital Status *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-heart"></i>
+                                    <select class="form-select" formControlName="maritalStatus">
+                                        <option value="">Select status</option>
+                                        <option value="Never Married">Never Married</option>
+                                        <option value="Divorced">Divorced</option>
+                                        <option value="Widowed">Widowed</option>
+                                        <option value="Awaiting Divorce">Awaiting Divorce</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Mobile Number *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-telephone"></i>
+                                    <input type="tel" class="form-control" formControlName="phone"
+                                        placeholder="10-digit mobile number" maxlength="10" />
+                                </div>
+                                <small class="error-text"
+                                    *ngIf="personal.get('phone')?.touched && personal.get('phone')?.invalid">
+                                    Enter a valid 10-digit Indian mobile number.
+                                </small>
+                            </div>
+
+                            <div class="col-md-6 col-lg-4">
+                                <label class="form-label">Email Address *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-envelope"></i>
+                                    <input type="email" class="form-control" formControlName="email"
+                                        placeholder="example@email.com" />
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Residential Address *</label>
+                                <div class="input-wrap textarea-wrap">
+                                    <i class="bi bi-geo-alt"></i>
+                                    <textarea class="form-control" rows="3" formControlName="address"
+                                        placeholder="Enter your address"></textarea>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- EDUCATION -->
+                <div class="form-card">
+
+                    <div class="form-card-heading">
+                        <div class="heading-icon">
+                            <i class="bi bi-mortarboard-fill"></i>
+                        </div>
+
+                        <div>
+                            <h3>Educational Details</h3>
+                            <p>Academic qualifications and specialisation.</p>
+                        </div>
+
+                        <span class="section-number">02</span>
+                    </div>
+
+                    <div class="form-card-body" formGroupName="education">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">Highest Qualification *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-mortarboard"></i>
+                                    <select class="form-select" formControlName="qualification">
+                                        <option value="">Select qualification</option>
+                                        <option value="SSC">SSC</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Diploma">Diploma</option>
+                                        <option value="Graduation">Graduation</option>
+                                        <option value="Post Graduation">Post Graduation</option>
+                                        <option value="Doctorate">Doctorate</option>
+                                        <option value="Professional Degree">Professional Degree</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Specialisation / Branch</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-book"></i>
+                                    <input type="text" class="form-control" formControlName="specialization"
+                                        placeholder="e.g. Computer Science, MBA" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">College / University</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-building"></i>
+                                    <input type="text" class="form-control" formControlName="university"
+                                        placeholder="Enter institution name" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Additional Education</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-award"></i>
+                                    <input type="text" class="form-control" formControlName="additionalEducation"
+                                        placeholder="Other courses or certifications" />
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- PROFESSIONAL DETAILS -->
+                <div class="form-card">
+
+                    <div class="form-card-heading">
+                        <div class="heading-icon">
+                            <i class="bi bi-briefcase-fill"></i>
+                        </div>
+
+                        <div>
+                            <h3>Professional Details</h3>
+                            <p>Employment, business and income information.</p>
+                        </div>
+
+                        <span class="section-number">03</span>
+                    </div>
+
+                    <div class="form-card-body" formGroupName="professional">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">Occupation Type *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-briefcase"></i>
+                                    <select class="form-select" formControlName="occupationType">
+                                        <option value="">Select occupation</option>
+                                        <option value="Private Employee">Private Employee</option>
+                                        <option value="Government Employee">Government Employee</option>
+                                        <option value="Business">Business / Entrepreneur</option>
+                                        <option value="Self Employed">Self Employed</option>
+                                        <option value="Doctor">Doctor / Medical Professional</option>
+                                        <option value="Agriculture">Agriculture</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <ng-container
+                                *ngIf="occupationType === 'Private Employee' || occupationType === 'Government Employee'">
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Company / Organisation Name</label>
+                                    <div class="input-wrap">
+                                        <i class="bi bi-building"></i>
+                                        <input type="text" class="form-control" formControlName="companyName"
+                                            placeholder="Enter company name" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Job Designation</label>
+                                    <div class="input-wrap">
+                                        <i class="bi bi-person-workspace"></i>
+                                        <input type="text" class="form-control" formControlName="designation"
+                                            placeholder="e.g. Software Engineer" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Annual Salary (₹)</label>
+                                    <div class="input-wrap">
+                                        <i class="bi bi-currency-rupee"></i>
+                                        <input type="number" class="form-control" formControlName="annualSalary"
+                                            placeholder="Enter annual salary" min="0" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Work Location</label>
+                                    <div class="input-wrap">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <input type="text" class="form-control" formControlName="workLocation"
+                                            placeholder="City / Country" />
+                                    </div>
+                                </div>
+
+                            </ng-container>
+
+
+                            <ng-container *ngIf="occupationType === 'Business'">
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Business Name</label>
+                                    <div class="input-wrap">
+                                        <i class="bi bi-shop"></i>
+                                        <input type="text" class="form-control" formControlName="businessName"
+                                            placeholder="Enter business name" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Business Type</label>
+                                    <div class="input-wrap">
+                                        <i class="bi bi-diagram-3"></i>
+                                        <input type="text" class="form-control" formControlName="businessType"
+                                            placeholder="e.g. Retail, Trading, Manufacturing" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Annual Business Income (₹)</label>
+                                    <div class="input-wrap">
+                                        <i class="bi bi-currency-rupee"></i>
+                                        <input type="number" class="form-control" formControlName="annualBusinessIncome"
+                                            placeholder="Enter annual income" min="0" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Business Location</label>
+                                    <div class="input-wrap">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <input type="text" class="form-control" formControlName="workLocation"
+                                            placeholder="City / Location" />
+                                    </div>
+                                </div>
+
+                            </ng-container>
+
+
+                            <ng-container
+                                *ngIf="occupationType === 'Self Employed' || occupationType === 'Doctor' || occupationType === 'Agriculture' || occupationType === 'Other'">
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Profession / Work Details</label>
+                                    <div class="input-wrap">
+                                        <i class="bi bi-person-workspace"></i>
+                                        <input type="text" class="form-control" formControlName="designation"
+                                            placeholder="Enter profession" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Annual Income (₹)</label>
+                                    <div class="input-wrap">
+                                        <i class="bi bi-currency-rupee"></i>
+                                        <input type="number" class="form-control" formControlName="annualSalary"
+                                            placeholder="Enter annual income" min="0" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Work Location</label>
+                                    <div class="input-wrap">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <input type="text" class="form-control" formControlName="workLocation"
+                                            placeholder="City / Location" />
+                                    </div>
+                                </div>
+
+                            </ng-container>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- FAMILY INFORMATION -->
+                <div class="form-card">
+
+                    <div class="form-card-heading">
+                        <div class="heading-icon">
+                            <i class="bi bi-house-heart-fill"></i>
+                        </div>
+
+                        <div>
+                            <h3>Family Information</h3>
+                            <p>Details about parents and family background.</p>
+                        </div>
+
+                        <span class="section-number">04</span>
+                    </div>
+
+                    <div class="form-card-body" formGroupName="family">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">Father's Name *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-person"></i>
+                                    <input type="text" class="form-control" formControlName="fatherName"
+                                        placeholder="Enter father's name" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Father's Occupation *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-briefcase"></i>
+                                    <input type="text" class="form-control" formControlName="fatherOccupation"
+                                        placeholder="Enter father's occupation" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Mother's Name *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-person"></i>
+                                    <input type="text" class="form-control" formControlName="motherName"
+                                        placeholder="Enter mother's name" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Mother's Occupation *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-briefcase"></i>
+                                    <input type="text" class="form-control" formControlName="motherOccupation"
+                                        placeholder="Enter mother's occupation" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Family Type *</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-house"></i>
+                                    <select class="form-select" formControlName="familyType">
+                                        <option value="">Select family type</option>
+                                        <option value="Nuclear">Nuclear Family</option>
+                                        <option value="Joint">Joint Family</option>
+                                        <option value="Extended">Extended Family</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Family Annual Income (₹)</label>
+                                <div class="input-wrap">
+                                    <i class="bi bi-currency-rupee"></i>
+                                    <input type="number" class="form-control" formControlName="familyAnnualIncome"
+                                        placeholder="Enter approximate annual income" min="0" />
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Family Background</label>
+                                <div class="input-wrap textarea-wrap">
+                                    <i class="bi bi-card-text"></i>
+                                    <textarea class="form-control" rows="3" formControlName="familyDetails"
+                                        placeholder="Describe your family background"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Property Details</label>
+                                <div class="input-wrap textarea-wrap">
+                                    <i class="bi bi-buildings"></i>
+                                    <textarea class="form-control" rows="3" formControlName="propertyDetails"
+                                        placeholder="Optional: Provide a brief description of family property or assets"></textarea>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <!-- SIBLINGS -->
+                        <div class="siblings-heading">
+                            <div>
+                                <h4><i class="bi bi-people-fill"></i> Siblings Details</h4>
+                                <p>Add details about your brothers and sisters.</p>
+                            </div>
+
+                            <button type="button" class="add-sibling-btn" (click)="addSibling()">
+                                <i class="bi bi-plus-circle"></i> Add Sibling
+                            </button>
+                        </div>
+
+                        <div formArrayName="siblings">
+
+                            <div class="sibling-card" *ngFor="let sibling of siblings.controls; let i = index"
+                                [formGroupName]="i">
+
+                                <div class="sibling-card-top">
+                                    <span>Sibling {{ i + 1 }}</span>
+
+                                    <button type="button" class="remove-sibling" (click)="removeSibling(i)"
+                                        [disabled]="siblings.length === 1" aria-label="Remove sibling">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </div>
+
+                                <div class="row g-3">
+
+                                    <div class="col-md-6 col-lg-3">
+                                        <label class="form-label">Name</label>
+                                        <input type="text" class="form-control" formControlName="name"
+                                            placeholder="Sibling name" />
+                                    </div>
+
+                                    <div class="col-md-6 col-lg-3">
+                                        <label class="form-label">Relationship</label>
+                                        <select class="form-select" formControlName="relationship">
+                                            <option value="">Select</option>
+                                            <option value="Brother">Brother</option>
+                                            <option value="Sister">Sister</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6 col-lg-3">
+                                        <label class="form-label">Occupation</label>
+                                        <input type="text" class="form-control" formControlName="occupation"
+                                            placeholder="Occupation" />
+                                    </div>
+
+                                    <div class="col-md-6 col-lg-3">
+                                        <label class="form-label">Current Status</label>
+                                        <select class="form-select" formControlName="currentStatus">
+                                            <option value="">Select status</option>
+                                            <option value="Studying">Studying</option>
+                                            <option value="Employed">Employed</option>
+                                            <option value="Business">Business</option>
+                                            <option value="Married">Married</option>
+                                            <option value="Unmarried">Unmarried</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- PROFILE PHOTO -->
+                <div class="form-card">
+
+                    <div class="form-card-heading">
+                        <div class="heading-icon">
+                            <i class="bi bi-camera-fill"></i>
+                        </div>
+
+                        <div>
+                            <h3>Candidate Photograph</h3>
+                            <p>Upload a clear and recent photograph.</p>
+                        </div>
+
+                        <span class="section-number">05</span>
+                    </div>
+
+                    <div class="form-card-body">
+
+                        <div class="photo-upload-area">
+
+                            <div class="photo-preview">
+                                <img *ngIf="profilePreview" [src]="profilePreview" alt="Candidate photograph preview" />
+
+                                <div *ngIf="!profilePreview" class="photo-placeholder">
+                                    <i class="bi bi-person-bounding-box"></i>
+                                    <span>Photo Preview</span>
+                                </div>
+                            </div>
+
+                            <div class="photo-upload-content">
+
+                                <h4>Upload Candidate Photo *</h4>
+
+                                <p>
+                                    Choose a clear photograph of the candidate.
+                                    Accepted formats: JPG, PNG and WEBP.
+                                    Maximum size: 5 MB.
+                                </p>
+
+                                <label for="profilePhoto" class="upload-button">
+                                    <i class="bi bi-cloud-arrow-up-fill"></i>
+                                    Choose Photograph
+                                </label>
+
+                                <input type="file" id="profilePhoto" class="visually-hidden"
+                                    accept="image/jpeg,image/png,image/webp" (change)="onPhotoSelected($event)" />
+
+                                <div *ngIf="selectedPhotoName" class="selected-file">
+                                    <i class="bi bi-file-earmark-image"></i>
+                                    {{ selectedPhotoName }}
+
+                                    <button type="button" (click)="removePhoto()" aria-label="Remove photograph">
+                                        <i class="bi bi-x-circle-fill"></i>
+                                    </button>
+                                </div>
+
+                                <small class="error-text" *ngIf="photoError">
+                                    {{ photoError }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- CONSENT AND SUBMISSION -->
+                <div class="form-card submit-card">
+
+                    <div class="consent-area">
+
+                        <label class="consent-label">
+                            <input type="checkbox" formControlName="consent" />
+
+                            <span>
+                                I confirm that the information provided is accurate
+                                to the best of my knowledge. I consent to Capital
+                                Chowdary Matrimony collecting and using these details
+                                for matrimonial profile registration and communication.
+                                I have read the privacy policy.
+                            </span>
+                        </label>
+
+                        <small class="error-text" *ngIf="registrationForm.get('consent')?.touched &&
+                     registrationForm.get('consent')?.invalid">
+                            Please provide your consent before submitting.
+                        </small>
+
+                    </div>
+
+                    <div class="submit-actions">
+
+                        <button type="reset" class="reset-button"
+                            (click)="registrationForm.reset(); removePhoto(); successMessage = ''">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            Reset Form
+                        </button>
+
+                        <button type="submit" class="submit-button" [disabled]="registrationForm.invalid">
+                            Submit Registration
+                            <i class="bi bi-arrow-right-circle-fill"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="success-message" *ngIf="successMessage">
+                        <i class="bi bi-info-circle-fill"></i>
+                        {{ successMessage }}
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </section>
+
+</main>

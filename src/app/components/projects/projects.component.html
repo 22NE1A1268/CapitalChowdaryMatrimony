@@ -1,0 +1,219 @@
+<main class="projects-page">
+
+    <!-- Hero Section -->
+    <section class="projects-hero">
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+            <span class="hero-eyebrow">
+                <i class="bi bi-heart-fill"></i>
+                CAPITAL CHOWDARY MATRIMONY
+            </span>
+
+            <h1>
+                Where Beautiful
+                <span>Relationships</span>
+                Begin
+            </h1>
+
+            <p>
+                Discover meaningful connections, celebrate traditions
+                and begin your journey towards a beautiful future.
+            </p>
+
+            <button class="btn hero-btn" (click)="registerNow()">
+                Find Your Partner
+                <i class="bi bi-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Featured Profiles -->
+    <section class="profiles-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-subtitle">YOUR PERFECT CONNECTION</span>
+                <h2>Featured <span>Profiles</span></h2>
+                <p>Meet some of our recently featured matrimonial profiles.</p>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="profile-filters">
+
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Search by name, profession or education" [(ngModel)]="searchTerm">
+                </div>
+
+                <select class="form-select" [ngModel]="selectedGender" (ngModelChange)="setGender($event)">
+                    <option value="All">All Profiles</option>
+                    <option value="Bride">Brides</option>
+                    <option value="Groom">Grooms</option>
+                </select>
+
+                <select class="form-select" [ngModel]="selectedLocation" (ngModelChange)="setLocation($event)">
+                    <option value="All">All Locations</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Vijayawada">Vijayawada</option>
+                </select>
+
+                <button class="clear-btn" (click)="clearFilters()">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    Reset
+                </button>
+
+            </div>
+
+            <!-- Profile Cards -->
+            <div class="row g-4">
+
+                <div class="col-lg-3 col-md-6" *ngFor="let profile of filteredProfiles">
+
+                    <article class="profile-card">
+
+                        <div class="profile-image">
+                            <img [src]="profile.image" [alt]="profile.name">
+
+                            <span class="verified-badge" *ngIf="profile.verified">
+                                <i class="bi bi-patch-check-fill"></i>
+                                Verified
+                            </span>
+
+                            <span class="profile-gender">
+                                {{ profile.gender }}
+                            </span>
+                        </div>
+
+                        <div class="profile-details">
+                            <h3>{{ profile.name }}, {{ profile.age }}</h3>
+
+                            <p class="profile-profession">
+                                {{ profile.profession }}
+                            </p>
+
+                            <div class="profile-info">
+                                <span>
+                                    <i class="bi bi-rulers"></i>
+                                    {{ profile.height }}
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-mortarboard"></i>
+                                    {{ profile.education }}
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-geo-alt"></i>
+                                    {{ profile.location }}
+                                </span>
+                            </div>
+
+                            <button class="profile-btn" (click)="viewProfile(profile)">
+                                View Profile
+                                <i class="bi bi-arrow-up-right"></i>
+                            </button>
+                        </div>
+
+                    </article>
+                </div>
+
+            </div>
+
+            <div class="empty-state" *ngIf="filteredProfiles.length === 0">
+                <i class="bi bi-search"></i>
+                <h3>No profiles found</h3>
+                <p>Try changing your search or filters.</p>
+                <button class="clear-btn" (click)="clearFilters()">
+                    Clear Filters
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="success-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-subtitle">LOVE STORIES</span>
+                <h2>Happily <span>Ever After</span></h2>
+                <p>Every successful match is a beautiful new beginning.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-6" *ngFor="let story of successStories">
+
+                    <article class="story-card">
+                        <div class="story-image">
+                            <img [src]="story.image" [alt]="story.couple">
+                        </div>
+
+                        <div class="story-content">
+                            <span class="story-label">
+                                <i class="bi bi-heart-fill"></i>
+                                SUCCESS STORY
+                            </span>
+
+                            <h3>{{ story.couple }}</h3>
+
+                            <p class="story-location">
+                                <i class="bi bi-geo-alt"></i>
+                                {{ story.location }}
+                            </p>
+
+                            <p>{{ story.story }}</p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Personal Matchmaking -->
+    <section class="matchmaking-section">
+        <div class="container">
+            <div class="matchmaking-content">
+
+                <span class="section-subtitle">A PERSONAL TOUCH</span>
+
+                <h2>
+                    Your Journey Deserves
+                    <span>Personal Attention</span>
+                </h2>
+
+                <p>
+                    Our personal matchmaking service helps families discover
+                    compatible partners through thoughtful introductions,
+                    individual attention and trusted guidance.
+                </p>
+
+                <button class="btn matchmaking-btn" (click)="registerNow()">
+                    Connect With Us
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="projects-cta">
+        <div class="container">
+            <h2>Your Beautiful Story Starts Here.</h2>
+            <p>Take the first step towards finding your life partner.</p>
+
+            <button class="btn cta-btn" (click)="registerNow()">
+                Register Today
+                <i class="bi bi-heart-fill"></i>
+            </button>
+        </div>
+    </section>
+
+</main>

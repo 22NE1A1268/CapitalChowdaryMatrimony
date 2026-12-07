@@ -1,0 +1,103 @@
+<nav class="navbar navbar-expand-lg premium-navbar">
+    <div class="container">
+
+        <!-- BRAND -->
+        <a class="navbar-brand brand-logo" routerLink="/home">
+
+            <span class="brand-name">
+                <i class="bi bi-hearts"></i>
+                CAPITAL CHOWDARY
+            </span>
+
+            <span class="brand-subtitle">
+                M A T R I M O N Y
+            </span>
+
+        </a>
+
+        <!-- MOBILE TOGGLE -->
+        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
+            aria-label="Toggle navigation">
+
+            <i class="bi bi-list"></i>
+
+        </button>
+
+        <!-- NAVIGATION -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav mx-auto align-items-lg-center">
+
+                <!-- HOME -->
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/home" routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }" data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar">
+
+                        <i class="bi bi-house-door-fill"></i>
+                        <span>Home</span>
+
+                    </a>
+                </li>
+
+                <!-- ABOUT -->
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/about" routerLinkActive="active" data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar">
+
+                        <i class="bi bi-info-circle-fill"></i>
+                        <span>About Us</span>
+
+                    </a>
+                </li>
+
+                <!-- CONTACT -->
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/contact" routerLinkActive="active" data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar">
+
+                        <i class="bi bi-envelope-paper-heart-fill"></i>
+                        <span>Contact</span>
+
+                    </a>
+                </li>
+
+                <!-- GET IN TOUCH -->
+                <li class="nav-item mobile-contact-item">
+                    <a routerLink="/register" class="btn contact-btn" data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar">
+
+                        <i class="bi bi-chat-heart-fill"></i>
+                        <span>Get in Touch</span>
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </a>
+                </li>
+
+            </ul>
+
+            <!-- ADMIN LOGIN -->
+            <div class="nav-action">
+
+                <a routerLink="/admin-login" class="btn admin-login-btn" data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar">
+
+                    <span class="admin-icon">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </span>
+
+                    <span>Admin Login</span>
+
+                    <i class="bi bi-arrow-up-right admin-arrow"></i>
+
+                    <span class="admin-shimmer"></span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</nav>
